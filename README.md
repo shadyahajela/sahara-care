@@ -1,5 +1,7 @@
 # Sahara Care
 
+<p align="center"><img src="public/logo-lockup.svg" alt="Sahara Care logo" width="420"></p>
+
 Backup home care for families who live far away, starting in Faridabad,
 Haryana. When a regular at-home nurse or caregiver does not come, Sahara
 Care aims to alert a small pre-selected bench of verified local nurses and
