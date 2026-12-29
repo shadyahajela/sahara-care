@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sahara Care">
+  <title>Sahara Care</title>
+  <rect width="64" height="64" rx="14" fill="#0d4f4a"/>
+  <path d="M10 29 L32 12 L54 29" fill="none" stroke="#f3e9d2" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 46.5 C25 41.2 21 37.4 21 33 C21 29.6 23.6 27.2 26.7 27.2 C29 27.2 31 28.4 32 30 C33 28.4 35 27.2 37.3 27.2 C40.4 27.2 43 29.6 43 33 C43 37.4 39 41.2 32 46.5 Z" fill="#e79a1e"/>
+  <path d="M14 44 Q32 57 50 44" fill="none" stroke="#f3e9d2" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

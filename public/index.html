@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0d4f4a">
+<meta property="og:title" content="Sahara Care — Backup Home Care, Faridabad">
+<meta property="og:description" content="Backup home care for families who live far away, starting in Faridabad, Haryana.">
+<meta property="og:image" content="https://sahara-care.pages.dev/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <title>Sahara Care — Faridabad Backup Care Prototype</title>
 <meta name="description" content="Clickable prototype: backup home care in Faridabad for the day the regular nurse or caregiver does not show up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -392,6 +400,17 @@ body.senior-active footer,body.senior-active .sari-border{display:none!important
 .senior-langchange{display:inline-flex;align-items:center;border-radius:999px;padding:10px 16px;
   font-size:19px;font-weight:700;background:#fff;color:#0d4f4a;border:3px solid #0d4f4a;min-height:52px}
 
+
+/* Logo placements */
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand img{width:42px;height:42px;flex:none}
+.brand-text{display:block}
+.senior-brand{display:inline-flex;align-items:center;gap:9px}
+.senior-brand img{width:38px;height:38px;flex:none}
+.auth-logo{width:54px;height:54px;display:block;margin-bottom:10px}
+.footer-logo{width:46px;height:46px;vertical-align:middle;margin-right:10px}
+.register-logo{width:58px;height:58px;display:block;margin-bottom:12px}
+
 /* ============ AUTH (login flow) ============ */
 .auth-btn{border:2px solid var(--teal);background:var(--teal);color:#fff;font-weight:700;
   padding:10px 18px;border-radius:999px;min-height:44px;font-size:15.5px}
@@ -442,7 +461,7 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top">Sahara Care<small>Faridabad · working name</small></a>
+    <a class="brand" href="#top"><img src="/logo.svg" alt="" width="42" height="42"><span class="brand-text">Sahara Care<small>Faridabad · working name</small></span></a>
     <nav class="nav-links" aria-label="Page sections">
       <a href="#caregivers">Caregivers</a>
       <a href="#request" class="hide-sm">Request backup</a>
@@ -945,16 +964,16 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
 
 <footer>
   <div class="wrap">
-    <b>Sahara Care — Faridabad backup care prototype</b>
-    <p>A clickable concept demo for testing with families, caregivers and a coach. All caregiver profiles, logs and prices shown are samples. This page cannot book care, save data, or contact anyone. In a medical emergency, call <a href="tel:112">112</a>.</p>
-    <p style="font-size:14.5px">Built as a single static page, ready to export and host on Cloudflare Pages when the pilot is ready for a real backend.</p>
+    <img class="footer-logo" src="/logo.svg" alt="Sahara Care logo" width="46" height="46"><b>Sahara Care — Faridabad backup care prototype</b>
+    <p>A clickable concept demo for testing with families, caregivers and a coach. All caregiver profiles, logs and prices shown are samples. Backup requests are still a demo and cannot book real care yet. In a medical emergency, call <a href="tel:112">112</a>.</p>
+    <p style="font-size:14.5px">Hosted on Cloudflare Pages with accounts and interest registrations saved to a database. Logo: a home roof over a heart, held by cupped hands — shelter, care, and support.</p>
   </div>
 </footer>
 
 <!-- ============ SENIOR MODE (वरिष्ठ मोड) ============ -->
 <div id="seniorMode" hidden role="region" aria-label="Senior Mode — वरिष्ठ मोड">
   <div class="senior-top">
-    <p class="senior-brand">Sahara Care<small id="seniorBrandSub">वरिष्ठ मोड · Senior Mode</small></p>
+    <p class="senior-brand"><img src="/logo.svg" alt="" width="38" height="38"><span>Sahara Care<small id="seniorBrandSub">वरिष्ठ मोड · Senior Mode</small></span></p>
     <span class="spacer"></span>
     <button type="button" class="senior-langchange" id="seniorLangBtn" hidden>भाषा · Language</button>
     <button type="button" class="senior-listen" id="seniorListen" aria-label="Listen to the voice prompt again">
@@ -1635,6 +1654,7 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
 </script>
 
 <section id="register-interest" style="max-width:760px;margin:48px auto;padding:28px 22px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff8f0;border:2px solid #e8d5c0;border-radius:20px;color:#2b2118">
+  <img class="register-logo" src="/logo.svg" alt="Sahara Care logo" width="58" height="58">
   <h2 style="font-size:30px;margin:0 0 10px">Register your interest</h2>
   <p style="font-size:18px;line-height:1.5;margin:0 0 20px">Families in Faridabad, caregivers, and nursing institutes: tell us you are interested. This is not an emergency service. For a medical emergency, call 112.</p>
   <form id="interest-form" style="display:grid;gap:14px">
@@ -1691,6 +1711,7 @@ document.getElementById('interest-form').addEventListener('submit', async functi
   <div class="auth-box">
     <div class="auth-head">
       <div>
+        <img class="auth-logo" src="/logo.svg" alt="Sahara Care logo" width="54" height="54">
         <h2 id="authTitle">Welcome to Sahara Care</h2>
         <p class="auth-sub" id="authSub">One account for families, caregivers, and institutes. Senior Mode never needs a login.</p>
       </div>
