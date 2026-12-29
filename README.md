@@ -14,6 +14,11 @@ Live prototype: https://sahara-care.pages.dev
 - Senior Mode: one huge Hindi help button, voice prompts, 3-tap flow
 - Interest registration for families, caregivers, and institutes, saved to
   a Cloudflare D1 database via `functions/api/interest.js`
+- Login flow for every user type (`functions/api/auth/`): family,
+  caregiver (registered nurse or trained attendant), and institute
+  accounts can sign up publicly; coordinator accounts are invite-only.
+  Each role lands on its own home screen. Senior Mode has no login.
+  Passwords are PBKDF2-hashed; sessions are HttpOnly cookies backed by D1
 - Backup requests and care passports are demo flows and do not save data
 - This is not an emergency service. For a medical emergency, call 112.
 
