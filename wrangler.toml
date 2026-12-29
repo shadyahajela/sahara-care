@@ -1,0 +1,9 @@
+name = "sahara-care"
+compatibility_date = "2026-12-28"
+pages_build_output_dir = "public"
+
+# Fill database_id after creating the D1 database, then redeploy.
+[[d1_databases]]
+binding = "DB"
+database_name = "sahara-care"
+database_id = "a757ee2a-da39-474f-ae82-c411d6fe8ffb"

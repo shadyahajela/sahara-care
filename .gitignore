@@ -1,0 +1,7 @@
+deploy/
+deploy-advanced/
+*.zip
+.wrangler/
+node_modules/
+.dev.vars
+.env*
