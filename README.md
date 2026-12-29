@@ -26,6 +26,7 @@ Live prototype: https://sahara-care.pages.dev
 
 ## Deploying
 
-Cloudflare Pages is connected to this repository, so commits to `main`
-deploy automatically. Pages settings: build command `exit 0`, build output
-directory `public`. The D1 binding is named `DB`.
+A GitHub Actions workflow (`.github/workflows/deploy.yml`) deploys every
+commit to `main` to the Cloudflare Pages project `sahara-care`, using
+repository secrets for the Cloudflare API token and account ID. The D1
+binding is named `DB`.
