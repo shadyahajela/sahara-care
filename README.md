@@ -3,7 +3,7 @@
 Backup home care for families who live far away, starting in Faridabad,
 Haryana. When a regular at-home nurse or caregiver does not come, Sahara
 Care aims to alert a small pre-selected bench of verified local nurses and
-trained attendants, with a Hindi-first Senior Mode for elderly patients and
+trained attendants, with a Senior Mode for elderly patients that starts with a Hindi/English language choice and
 proof-of-care updates for family elsewhere.
 
 Live prototype: https://sahara-care.pages.dev
@@ -11,7 +11,7 @@ Live prototype: https://sahara-care.pages.dev
 ## Current status
 
 - Clickable prototype with sample caregiver profiles (demo data only)
-- Senior Mode: one huge Hindi help button, voice prompts, 3-tap flow
+- Senior Mode: two huge language buttons (Hindi/English) first, then one huge help button, voice prompts in the chosen language, 3-tap flow
 - Interest registration for families, caregivers, and institutes, saved to
   a Cloudflare D1 database via `functions/api/interest.js`
 - Login flow for every user type (`functions/api/auth/`): family,
