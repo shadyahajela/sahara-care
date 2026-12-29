@@ -378,6 +378,20 @@ body.senior-active footer,body.senior-active .sari-border{display:none!important
 @media(max-width:560px){ .senior-brand{display:none} .senior-listen,.senior-exit{font-size:18px;padding:8px 14px} }
 .senior-voice-note{text-align:center;font-size:16.5px;font-weight:600;color:#3d5a53}
 
+
+/* Senior language picker: two huge buttons, first screen */
+.senior-lang-btn{flex:1;width:100%;border:0;border-radius:28px;color:#fff;padding:18px 16px;
+  min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.senior-lang-btn:active{transform:scale(.985)}
+.senior-lang-hi{background:#0d4f4a;box-shadow:0 12px 28px rgba(13,79,74,.35)}
+.senior-lang-en{background:#b53a17;box-shadow:0 12px 28px rgba(181,58,23,.35)}
+.senior-lang-btn .sl-main{font-size:clamp(44px,11vw,68px);font-weight:700;line-height:1.2}
+.senior-lang-btn .sl-sub{font-size:24px;font-weight:600}
+.senior-lang-btn .sl-tap{font-size:20px;font-weight:700;background:rgba(255,255,255,.22);
+  border:2px solid rgba(255,255,255,.65);border-radius:999px;padding:8px 20px}
+.senior-langchange{display:inline-flex;align-items:center;border-radius:999px;padding:10px 16px;
+  font-size:19px;font-weight:700;background:#fff;color:#0d4f4a;border:3px solid #0d4f4a;min-height:52px}
+
 /* ============ AUTH (login flow) ============ */
 .auth-btn{border:2px solid var(--teal);background:var(--teal);color:#fff;font-weight:700;
   padding:10px 18px;border-radius:999px;min-height:44px;font-size:15.5px}
@@ -484,7 +498,7 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
       <div class="two-grid">
         <div class="panel">
           <h3>For Amma &amp; Papa in Faridabad — Senior Mode</h3>
-          <p>They never see this page. Senior Mode is a separate, Hindi-first screen with one huge button and a voice that reads each step aloud. Asking for help takes 3 taps in total: open Senior Mode → <b>मुझे आज मदद चाहिए</b> → <b>हाँ, मदद भेजिए</b>. No login, no password, no typing, no payment, no address — family set all of that up in advance.</p>
+          <p>They never see this page. Senior Mode is a separate screen that starts with two huge buttons — <b>हिंदी</b> or <b>English</b> — and then every button and voice prompt stays in that language. Asking for help takes 3 taps: pick a language → <b>मुझे आज मदद चाहिए / I need help today</b> → <b>हाँ, मदद भेजिए / Yes, send help</b>. No login, no password, no typing, no payment, no address — family set all of that up in advance.</p>
           <button type="button" class="big-button" id="bigHelpBtn" data-enter-senior>मुझे आज मदद चाहिए<small>I need help today — tap to open Senior Mode (demo)</small></button>
           <ul class="check-list">
             <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--good)" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>One screen at a time, huge text and buttons, nothing to scroll</span></li>
@@ -940,58 +954,71 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
 <!-- ============ SENIOR MODE (वरिष्ठ मोड) ============ -->
 <div id="seniorMode" hidden role="region" aria-label="Senior Mode — वरिष्ठ मोड">
   <div class="senior-top">
-    <p class="senior-brand">Sahara Care<small>वरिष्ठ मोड · Senior Mode</small></p>
+    <p class="senior-brand">Sahara Care<small id="seniorBrandSub">वरिष्ठ मोड · Senior Mode</small></p>
     <span class="spacer"></span>
-    <button type="button" class="senior-listen" id="seniorListen" aria-label="सुनें — listen to the Hindi voice prompt again">
+    <button type="button" class="senior-langchange" id="seniorLangBtn" hidden>भाषा · Language</button>
+    <button type="button" class="senior-listen" id="seniorListen" aria-label="Listen to the voice prompt again">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9H4z" fill="currentColor" stroke="none"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>
-      सुनें · Listen</button>
-    <button type="button" class="senior-exit" id="seniorExit" aria-label="Exit to Family Mode">परिवार मोड<small>Family Mode</small></button>
+      <span id="seniorListenText">सुनें · Listen</span></button>
+    <button type="button" class="senior-exit" id="seniorExit" aria-label="Exit to Family Mode"><span id="seniorExitText">परिवार मोड</span><small id="seniorExitSub">Family Mode</small></button>
   </div>
-  <p class="senior-demo">डेमो है — असली मदद नहीं भेजी जाएगी · Demo only</p>
+  <p class="senior-demo" id="seniorDemoBanner">डेमो है — असली मदद नहीं भेजी जाएगी · Demo only</p>
 
   <div class="senior-main">
+    <!-- Senior screen 0: choose language, two huge buttons -->
+    <div class="senior-screen" data-senior-screen="lang">
+      <div class="senior-greet">
+        <h2 tabindex="-1" data-senior-heading>अपनी भाषा चुनें</h2>
+        <p>Choose your language</p>
+      </div>
+      <button type="button" class="senior-lang-btn senior-lang-hi" id="seniorLangHi" lang="hi">
+        <span class="sl-main">हिंदी</span>
+        <span class="sl-sub">Hindi</span>
+        <span class="sl-tap">यहाँ दबाएँ</span>
+      </button>
+      <button type="button" class="senior-lang-btn senior-lang-en" id="seniorLangEn" lang="en">
+        <span class="sl-main">English</span>
+        <span class="sl-sub">अंग्रेज़ी</span>
+        <span class="sl-tap">Tap here</span>
+      </button>
+      <p class="senior-voice-note" id="seniorVoiceNote" hidden></p>
+    </div>
+
     <!-- Senior screen 1: one huge help button -->
-    <div class="senior-screen" data-senior-screen="1">
+    <div class="senior-screen" data-senior-screen="1" hidden>
       <div class="senior-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
       <div class="senior-greet">
-        <h2 tabindex="-1" data-senior-heading>नमस्ते</h2>
-        <p>मदद चाहिए तो बड़ा बटन दबाएँ · Press the big button</p>
+        <h2 tabindex="-1" data-senior-heading id="seniorGreet">नमस्ते</h2>
+        <p id="seniorGreetSub">मदद चाहिए तो बड़ा बटन दबाएँ</p>
       </div>
       <button type="button" class="senior-huge" id="seniorHelpBtn">
         <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
-        <span class="sh-hindi">मुझे आज मदद चाहिए</span>
-        <span class="sh-en">I need help today</span>
-        <span class="sh-tap">यहाँ दबाएँ · Tap here</span>
+        <span class="sh-hindi" id="seniorHelpText">मुझे आज मदद चाहिए</span>
+        <span class="sh-tap" id="seniorHelpTap">यहाँ दबाएँ</span>
       </button>
       <div class="senior-secondary">
         <button type="button" class="senior-sec senior-call" id="seniorCallFamily">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-          <span class="ss-hindi">परिवार को फ़ोन करें</span>
-          <span class="ss-en">Call family</span>
+          <span class="ss-hindi" id="seniorCallText">परिवार को फ़ोन करें</span>
         </button>
         <a class="senior-sec senior-emergency" href="tel:112">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17.5h.01"/></svg>
-          <span class="ss-hindi">आपातकाल — 112</span>
-          <span class="ss-en">Emergency — call 112</span>
+          <span class="ss-hindi" id="seniorEmergencyText">आपातकाल — 112</span>
         </a>
       </div>
-      <p class="senior-voice-note" id="seniorVoiceNote" hidden>आवाज़ उपलब्ध नहीं है — सब बड़े अक्षरों में लिखा है। Voice unavailable — read the large letters.</p>
     </div>
 
     <!-- Senior screen 2: one spoken question -->
     <div class="senior-screen" data-senior-screen="2" hidden>
       <div class="senior-dots" aria-hidden="true"><span></span><span class="on"></span><span></span></div>
       <div class="senior-question">
-        <h2 tabindex="-1" data-senior-heading>क्या आपकी नियमित नर्स आज नहीं आई?</h2>
-        <p>Did your regular nurse not come today?</p>
+        <h2 tabindex="-1" data-senior-heading id="seniorQuestion">क्या आपकी नियमित नर्स आज नहीं आई?</h2>
       </div>
       <button type="button" class="senior-yes" id="seniorYesBtn">
-        <span class="sy-hindi">हाँ, मदद भेजिए ✓</span>
-        <span class="sy-en">Yes, send help</span>
+        <span class="sy-hindi" id="seniorYesText">हाँ, मदद भेजिए ✓</span>
       </button>
       <button type="button" class="senior-no" id="seniorNoBtn">
-        <span class="sy-hindi">नहीं, रहने दीजिए</span>
-        <span class="sy-en">No, never mind</span>
+        <span class="sy-hindi" id="seniorNoText">नहीं, रहने दीजिए</span>
       </button>
     </div>
 
@@ -999,13 +1026,11 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
     <div class="senior-screen senior-confirm" data-senior-screen="3" hidden>
       <div class="senior-dots" aria-hidden="true"><span></span><span></span><span class="on"></span></div>
       <span class="senior-avatar" id="seniorAvatar" aria-hidden="true">P</span>
-      <h2 tabindex="-1" data-senior-heading id="seniorConfirmHindi">Priya आ रही हैं।<br>हमने आपके परिवार को बता दिया है।</h2>
-      <p class="sc-en" id="seniorConfirmEn">Priya is coming. We have told your family.</p>
-      <p class="sc-eta" id="seniorEta">लगभग 35 मिनट में पहुँचेंगी (डेमो)<br>Arriving in about 35 minutes (demo)</p>
-      <p class="senior-voice-note">यह डेमो है — कोई असली व्यक्ति नहीं आ रहा है।<br>This is a demo — no real person is on the way.</p>
+      <h2 tabindex="-1" data-senior-heading id="seniorConfirmText">Priya आ रही हैं।<br>हमने आपके परिवार को बता दिया है।</h2>
+      <p class="sc-eta" id="seniorEta">लगभग 35 मिनट में पहुँचेंगी (डेमो)</p>
+      <p class="senior-voice-note" id="seniorDemoNote">यह डेमो है — कोई असली व्यक्ति नहीं आ रहा है।</p>
       <button type="button" class="senior-cancel" id="seniorCancelBtn">
-        <span class="sy-hindi">रद्द करें</span>
-        <span class="sy-en">Cancel — I don’t need help</span>
+        <span class="sy-hindi" id="seniorCancelText">रद्द करें</span>
       </button>
     </div>
 
@@ -1014,11 +1039,10 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
       <span class="senior-avatar" style="background:#0d4f4a" aria-hidden="true">
         <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
       </span>
-      <h2 tabindex="-1" data-senior-heading>परिवार को फ़ोन किया जा रहा है…</h2>
-      <p class="sc-en">Calling your family… (demo — no real call is made)</p>
+      <h2 tabindex="-1" data-senior-heading id="seniorCallingText">परिवार को फ़ोन किया जा रहा है…</h2>
+      <p class="sc-en" id="seniorCallingSub"></p>
       <button type="button" class="senior-home" data-senior-home>
-        <span class="sy-hindi">वापस जाएँ</span>
-        <span class="sy-en">Go back</span>
+        <span class="sy-hindi" data-senior-back>वापस जाएँ</span>
       </button>
     </div>
 
@@ -1027,11 +1051,10 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
       <span class="senior-avatar" style="background:#14663c" aria-hidden="true">
         <svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
       </span>
-      <h2 tabindex="-1" data-senior-heading id="seniorDoneHindi">ठीक है, कोई बात नहीं।</h2>
-      <p class="sc-en" id="seniorDoneEn">Okay, no problem.</p>
+      <h2 tabindex="-1" data-senior-heading id="seniorDoneText">ठीक है, कोई बात नहीं।</h2>
+      <p class="sc-en" id="seniorDoneSub"></p>
       <button type="button" class="senior-home" data-senior-home>
-        <span class="sy-hindi">ठीक है</span>
-        <span class="sy-en">Okay — back to start</span>
+        <span class="sy-hindi" id="seniorOkayText">ठीक है</span>
       </button>
     </div>
   </div>
@@ -1287,45 +1310,126 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
   showStep(1);
 
   /* ---------- Senior Mode (वरिष्ठ मोड) ---------- */
-  /* One screen at a time, Hindi voice first, 3 taps total:
-     open Senior Mode -> मुझे आज मदद चाहिए -> हाँ, मदद भेजिए.
-     Everything else (address, payment, care passport) was set up
-     by family in advance, so the senior is never asked for it. */
+  /* Senior Mode: first screen is a language choice (two huge buttons).
+     Every following screen, button, and voice prompt uses only the
+     chosen language. No login, typing, payment, or address: family
+     set all of that up in advance. */
   var HINDI_NAMES = {1:"प्रिया",2:"सुनीता",3:"अंजली",4:"रेखा",5:"कविता",6:"पूजा",7:"नेहा",8:"ममता"};
-  var seniorScreen = "1", seniorPrompt = "", familyScrollY = 0, seniorReturnFocus = null;
+  var seniorScreen = "lang", seniorLang = null, seniorPrompt = "", familyScrollY = 0, seniorReturnFocus = null;
+
+  var SENIOR_TEXT = {
+    hi: {
+      brandSub: "वरिष्ठ मोड", listen: "सुनें", exit: "परिवार मोड", exitSub: "",
+      langBtn: "भाषा बदलें", demoBanner: "डेमो है — असली मदद नहीं भेजी जाएगी",
+      greet: "नमस्ते", greetSub: "मदद चाहिए तो बड़ा बटन दबाएँ",
+      help: "मुझे आज मदद चाहिए", tap: "यहाँ दबाएँ",
+      callFamily: "परिवार को फ़ोन करें", emergency: "आपातकाल — 112",
+      question: "क्या आपकी नियमित नर्स आज नहीं आई?",
+      yes: "हाँ, मदद भेजिए ✓", no: "नहीं, रहने दीजिए",
+      eta: "लगभग 35 मिनट में पहुँचेंगी (डेमो)",
+      demoNote: "यह डेमो है — कोई असली व्यक्ति नहीं आ रहा है।",
+      cancel: "रद्द करें — मुझे मदद नहीं चाहिए",
+      calling: "परिवार को फ़ोन किया जा रहा है…", callingSub: "यह डेमो है — असली फ़ोन नहीं लगेगा।",
+      back: "वापस जाएँ", okay: "ठीक है",
+      voiceNote: "आवाज़ उपलब्ध नहीं है — सब बड़े अक्षरों में लिखा है।",
+      promptLang: "अपनी भाषा चुनें। हिंदी के लिए हरा बटन दबाएँ।",
+      promptHome: "नमस्ते। अगर आपको आज मदद चाहिए, तो बड़े लाल बटन को दबाएँ, जिस पर लिखा है, मुझे आज मदद चाहिए।",
+      promptQuestion: "क्या आपकी नियमित नर्स आज नहीं आई? अगर हाँ, तो हरे बटन को दबाएँ, जिस पर लिखा है, हाँ, मदद भेजिए।",
+      promptCall: "परिवार को फ़ोन किया जा रहा है। यह डेमो है, असली फ़ोन नहीं लगेगा।",
+      doneNo: "ठीक है, कोई बात नहीं।", doneNoSub: "कुछ नहीं भेजा गया है।",
+      promptDoneNo: "ठीक है, कोई बात नहीं। कुछ नहीं भेजा गया है।",
+      doneCancel: "ठीक है, मदद रद्द कर दी गई है।", doneCancelSub: "आपके परिवार को बता दिया गया है। (डेमो)",
+      promptDoneCancel: "ठीक है, मदद रद्द कर दी गई है। आपके परिवार को बता दिया गया है।",
+      confirm: function(name){ return name + " आ रही हैं।<br>हमने आपके परिवार को बता दिया है।"; },
+      promptConfirm: function(name){ return name + " आ रही हैं। हमने आपके परिवार को बता दिया है। चिंता मत कीजिए। यह डेमो है।"; }
+    },
+    en: {
+      brandSub: "Senior Mode", listen: "Listen", exit: "Family Mode", exitSub: "",
+      langBtn: "Change language", demoBanner: "Demo only — no real help will be sent",
+      greet: "Hello", greetSub: "Press the big button if you need help",
+      help: "I need help today", tap: "Tap here",
+      callFamily: "Call family", emergency: "Emergency — call 112",
+      question: "Did your regular nurse not come today?",
+      yes: "Yes, send help ✓", no: "No, never mind",
+      eta: "Arriving in about 35 minutes (demo)",
+      demoNote: "This is a demo — no real person is on the way.",
+      cancel: "Cancel — I don't need help",
+      calling: "Calling your family…", callingSub: "This is a demo — no real call is made.",
+      back: "Go back", okay: "Okay",
+      voiceNote: "Voice unavailable — everything is written in large letters.",
+      promptLang: "Choose your language. For English, press the red button.",
+      promptHome: "Hello. If you need help today, press the big red button that says, I need help today.",
+      promptQuestion: "Did your regular nurse not come today? If yes, press the green button that says, Yes, send help.",
+      promptCall: "Calling your family. This is a demo, no real call will be made.",
+      doneNo: "Okay, no problem.", doneNoSub: "Nothing was sent.",
+      promptDoneNo: "Okay, no problem. Nothing was sent.",
+      doneCancel: "Okay, the help request is cancelled.", doneCancelSub: "Your family has been told. (Demo)",
+      promptDoneCancel: "Okay, the help request is cancelled. Your family has been told.",
+      confirm: function(name){ return name + " is coming.<br>We have told your family."; },
+      promptConfirm: function(name){ return name + " is coming. We have told your family. Please don't worry. This is a demo."; }
+    }
+  };
+  function seniorT(){ return SENIOR_TEXT[seniorLang || "hi"]; }
 
   function vibrate(pattern){
     try { if(navigator.vibrate) navigator.vibrate(pattern); } catch(e){}
   }
-  function hindiVoice(){
+  function voiceFor(lang){
     if(!("speechSynthesis" in window)) return null;
     var voices = window.speechSynthesis.getVoices() || [];
+    var prefix = lang === "hi" ? /^hi([-_]|$)/i : /^en([-_]|$)/i;
+    var fallback = null;
     for(var i=0;i<voices.length;i++){
-      if(/^hi([-_]|$)/i.test(voices[i].lang || "")) return voices[i];
+      if(prefix.test(voices[i].lang || "")){
+        if(lang === "en" && /en[-_]IN/i.test(voices[i].lang)) return voices[i];
+        if(!fallback) fallback = voices[i];
+      }
     }
-    return null;
+    return fallback;
   }
-  function speakHindi(text){
+  function speakSenior(text, lang){
     seniorPrompt = text;
     if(!("speechSynthesis" in window)){
-      $("seniorVoiceNote").hidden = false;
+      var note = $("seniorVoiceNote");
+      note.textContent = seniorT().voiceNote;
+      note.hidden = false;
       return;
     }
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = "hi-IN";
-      var v = hindiVoice();
-      if(v){ u.voice = v; $("seniorVoiceNote").hidden = true; }
-      else { $("seniorVoiceNote").hidden = false; }
+      u.lang = lang === "hi" ? "hi-IN" : "en-IN";
+      var v = voiceFor(lang);
+      var noteEl = $("seniorVoiceNote");
+      if(v){ u.voice = v; noteEl.hidden = true; }
+      else { noteEl.textContent = seniorT().voiceNote; noteEl.hidden = false; }
       u.rate = 0.88; u.pitch = 1;
       window.speechSynthesis.speak(u);
-    } catch(e){ $("seniorVoiceNote").hidden = false; }
+    } catch(e){
+      var n = $("seniorVoiceNote");
+      n.textContent = seniorT().voiceNote;
+      n.hidden = false;
+    }
+  }
+  function speakLangPicker(){
+    /* Before a language is chosen, speak both, Hindi first. */
+    seniorPrompt = SENIOR_TEXT.hi.promptLang + " " + SENIOR_TEXT.en.promptLang;
+    if(!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      [["hi", SENIOR_TEXT.hi.promptLang], ["en", SENIOR_TEXT.en.promptLang]].forEach(function(pair){
+        var u = new SpeechSynthesisUtterance(pair[1]);
+        u.lang = pair[0] === "hi" ? "hi-IN" : "en-IN";
+        var v = voiceFor(pair[0]);
+        if(v) u.voice = v;
+        u.rate = 0.88;
+        window.speechSynthesis.speak(u);
+      });
+    } catch(e){}
   }
   if("speechSynthesis" in window){
-    /* Voice list often loads async; refresh the fallback note once known. */
     window.speechSynthesis.onvoiceschanged = function(){
-      if(document.body.classList.contains("senior-active") && hindiVoice()){
+      if(document.body.classList.contains("senior-active") && seniorLang && voiceFor(seniorLang)){
         $("seniorVoiceNote").hidden = true;
       }
     };
@@ -1334,15 +1438,46 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
     try { if("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch(e){}
   }
 
+  function applySeniorLang(){
+    var t = seniorT();
+    document.documentElement.lang = seniorLang || "hi";
+    $("seniorBrandSub").textContent = t.brandSub;
+    $("seniorListenText").textContent = t.listen;
+    $("seniorExitText").textContent = t.exit;
+    $("seniorExitSub").textContent = t.exitSub;
+    $("seniorLangBtn").textContent = t.langBtn;
+    $("seniorDemoBanner").textContent = t.demoBanner;
+    $("seniorGreet").textContent = t.greet;
+    $("seniorGreetSub").textContent = t.greetSub;
+    $("seniorHelpText").textContent = t.help;
+    $("seniorHelpTap").textContent = t.tap;
+    $("seniorCallText").textContent = t.callFamily;
+    $("seniorEmergencyText").textContent = t.emergency;
+    $("seniorQuestion").textContent = t.question;
+    $("seniorYesText").textContent = t.yes;
+    $("seniorNoText").textContent = t.no;
+    $("seniorEta").textContent = t.eta;
+    $("seniorDemoNote").textContent = t.demoNote;
+    $("seniorCancelText").textContent = t.cancel;
+    $("seniorCallingText").textContent = t.calling;
+    $("seniorCallingSub").textContent = t.callingSub;
+    $("seniorOkayText").textContent = t.okay;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-senior-back]"), function(el){
+      el.textContent = t.back;
+    });
+  }
+
   function showSeniorScreen(name, prompt){
     seniorScreen = name;
     Array.prototype.forEach.call(document.querySelectorAll("[data-senior-screen]"), function(s){
       s.hidden = s.getAttribute("data-senior-screen") !== String(name);
     });
+    $("seniorLangBtn").hidden = name === "lang";
     window.scrollTo(0,0);
     var heading = document.querySelector('[data-senior-screen="'+name+'"] [data-senior-heading]');
     if(heading) heading.focus({preventScroll:true});
-    if(prompt) speakHindi(prompt);
+    if(name === "lang") speakLangPicker();
+    else if(prompt) speakSenior(prompt, seniorLang || "hi");
   }
 
   function seniorCaregiver(){
@@ -1353,12 +1488,11 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
   function enterSeniorMode(trigger){
     familyScrollY = window.scrollY || 0;
     seniorReturnFocus = trigger || null;
+    seniorLang = null;
     document.body.classList.add("senior-active");
     $("seniorMode").hidden = false;
-    document.documentElement.lang = "hi";
     vibrate(60);
-    showSeniorScreen("1",
-      "नमस्ते। अगर आपको आज मदद चाहिए, तो बड़े लाल बटन को दबाएँ, जिस पर लिखा है, मुझे आज मदद चाहिए।");
+    showSeniorScreen("lang");
   }
   function exitSeniorMode(){
     stopSpeaking();
@@ -1376,55 +1510,64 @@ dialog#authDialog::backdrop{background:rgba(10,30,28,.55)}
   $("seniorExit").addEventListener("click", exitSeniorMode);
   $("seniorListen").addEventListener("click", function(){
     vibrate(40);
-    if(seniorPrompt) speakHindi(seniorPrompt);
+    if(seniorScreen === "lang") speakLangPicker();
+    else if(seniorPrompt) speakSenior(seniorPrompt, seniorLang || "hi");
+  });
+  $("seniorLangBtn").addEventListener("click", function(){
+    vibrate(40);
+    seniorLang = null;
+    showSeniorScreen("lang");
   });
 
-  /* Tap 2: the huge help button -> one spoken question */
+  /* Language choice: everything after this uses only that language */
+  function chooseSeniorLang(lang){
+    seniorLang = lang;
+    applySeniorLang();
+    vibrate(70);
+    showSeniorScreen("1", seniorT().promptHome);
+  }
+  $("seniorLangHi").addEventListener("click", function(){ chooseSeniorLang("hi"); });
+  $("seniorLangEn").addEventListener("click", function(){ chooseSeniorLang("en"); });
+
+  /* Huge help button -> one spoken question */
   $("seniorHelpBtn").addEventListener("click", function(){
     vibrate(90);
-    showSeniorScreen("2",
-      "क्या आपकी नियमित नर्स आज नहीं आई? अगर हाँ, तो हरे बटन को दबाएँ, जिस पर लिखा है, हाँ, मदद भेजिए।");
+    showSeniorScreen("2", seniorT().promptQuestion);
   });
 
-  /* Tap 3: yes -> confirmation with a familiar face */
+  /* Yes -> confirmation with a familiar face */
   $("seniorYesBtn").addEventListener("click", function(){
     var c = seniorCaregiver();
     var firstEn = c.name.split(" ")[0];
-    var firstHi = HINDI_NAMES[c.id] || firstEn;
+    var displayName = seniorLang === "hi" ? (HINDI_NAMES[c.id] || firstEn) : firstEn;
     $("seniorAvatar").textContent = initials(c.name);
     $("seniorAvatar").style.background = c.color;
-    $("seniorConfirmHindi").innerHTML =
-      esc(firstEn) + " (" + esc(firstHi) + ") आ रही हैं।<br>हमने आपके परिवार को बता दिया है।";
-    $("seniorConfirmEn").textContent =
-      firstEn + " is coming. We have told your family. (Demo caregiver" +
-      (bench.length ? " — first on your bench" : "") + ")";
+    $("seniorConfirmText").innerHTML = seniorT().confirm(esc(displayName));
     vibrate([110,60,110]);
-    showSeniorScreen("3",
-      firstHi + " आ रही हैं। हमने आपके परिवार को बता दिया है। चिंता मत कीजिए। यह डेमो है।");
+    showSeniorScreen("3", seniorT().promptConfirm(displayName));
   });
 
   /* Forgiving exits: never mind, cancel, call family, back home */
   $("seniorNoBtn").addEventListener("click", function(){
     vibrate(60);
-    $("seniorDoneHindi").textContent = "ठीक है, कोई बात नहीं।";
-    $("seniorDoneEn").textContent = "Okay, no problem. Nothing was sent.";
-    showSeniorScreen("done", "ठीक है, कोई बात नहीं। कुछ नहीं भेजा गया है।");
+    $("seniorDoneText").textContent = seniorT().doneNo;
+    $("seniorDoneSub").textContent = seniorT().doneNoSub;
+    showSeniorScreen("done", seniorT().promptDoneNo);
   });
   $("seniorCancelBtn").addEventListener("click", function(){
     vibrate(60);
-    $("seniorDoneHindi").textContent = "ठीक है, मदद रद्द कर दी गई है।";
-    $("seniorDoneEn").textContent = "Okay, the help request is cancelled. Your family has been told. (Demo)";
-    showSeniorScreen("done", "ठीक है, मदद रद्द कर दी गई है। आपके परिवार को बता दिया गया है।");
+    $("seniorDoneText").textContent = seniorT().doneCancel;
+    $("seniorDoneSub").textContent = seniorT().doneCancelSub;
+    showSeniorScreen("done", seniorT().promptDoneCancel);
   });
   $("seniorCallFamily").addEventListener("click", function(){
     vibrate(60);
-    showSeniorScreen("call", "परिवार को फ़ोन किया जा रहा है। यह डेमो है, असली फ़ोन नहीं लगेगा।");
+    showSeniorScreen("call", seniorT().promptCall);
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-senior-home]"), function(btn){
     btn.addEventListener("click", function(){
       vibrate(60);
-      showSeniorScreen("1",
-        "नमस्ते। अगर आपको आज मदद चाहिए, तो बड़े लाल बटन को दबाएँ, जिस पर लिखा है, मुझे आज मदद चाहिए।");
+      showSeniorScreen("1", seniorT().promptHome);
     });
   });
 
